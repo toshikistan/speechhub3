@@ -1,0 +1,4 @@
+:root { --primary: #3b82f6; --secondary: #0f172a; }
+#header { background: linear-gradient(90deg, #0f172a, #1e3a8a); }
+.module h2, .module caption, .inline-group h2 { background: #1e40af; }
+div.breadcrumbs { background: #334155; }

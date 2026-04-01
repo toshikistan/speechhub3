@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block title %}Блог{% endblock %}
+{% block content %}
+<h1>Блог</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Пошук статей..."><button>Шукати</button></form>
+<div class="grid">
+{% for post in posts %}
+<article class="card">
+  {% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="cover">{% endif %}
+  <h3><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h3>
+  <p>{{ post.lead }}</p>
+  <small>{% if post.category %}{{ post.category.name }} • {% endif %}{{ post.author.username }}</small>
+</article>
+{% empty %}<p>Статей не знайдено.</p>{% endfor %}
+</div>
+{% endblock %}

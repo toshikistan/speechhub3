@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>{% if post %}Редагування{% else %}Нова стаття{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="card form">{% csrf_token %}
+{{ form.as_p }}
+<div class="toolbar">
+  <button type="button" onclick="document.execCommand('bold')">Жирний</button>
+  <button type="button" onclick="document.execCommand('italic')">Курсив</button>
+  <button type="button" onclick="document.execCommand('insertUnorderedList')">Список</button>
+</div>
+<button type="submit">Зберегти</button>
+</form>
+<script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js"></script>
+<script>tinymce.init({selector: '.rich-editor', menubar: false, plugins: 'link image lists code table', toolbar: 'undo redo | bold italic | bullist numlist | link image | code'});</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Маркетплейс</h1>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Пошук матеріалів..."><button>Шукати</button></form>
+<div class="chips">{% for c in categories %}<a href="?category={{ c.slug }}">{{ c.name }}</a>{% endfor %}</div>
+<div class="grid">
+{% for product in products %}
+<article class="card">
+  <h3><a href="{% url 'product_detail' product.slug %}">{{ product.title }}</a></h3>
+  <p>{{ product.price_uah }} грн</p>
+  <small>Рейтинг: {{ product.avg_rating|default:'—' }}</small>
+</article>
+{% empty %}<p>Товарів не знайдено.</p>{% endfor %}
+</div>
+{% endblock %}

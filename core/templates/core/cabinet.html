@@ -1,0 +1,8 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Особистий кабінет</h1>
+<div class="grid">
+<section class="card"><h3>Мої товари</h3>{% for p in my_products %}<p>{{ p.title }} — {{ p.get_status_display }}</p>{% empty %}<p>Поки немає.</p>{% endfor %}</section>
+<section class="card"><h3>Мої покупки</h3>{% for o in my_orders %}<p>Замовлення #{{ o.id }} — {{ o.total_amount }} грн</p>{% empty %}<p>Поки немає.</p>{% endfor %}</section>
+</div>
+{% endblock %}
