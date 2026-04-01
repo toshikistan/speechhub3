@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="hero">
+  <h1>Платформа для логопедів</h1>
+  <p>Сучасний блог і маркетплейс матеріалів в гривнях (UAH).</p>
+</section>
+<h2>Свіжі статті</h2>
+<div class="grid">
+{% for post in posts %}<article class="card"><h3><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h3><p>{{ post.lead|truncatechars:120 }}</p></article>{% empty %}<p>Немає статей.</p>{% endfor %}
+</div>
+<h2>Матеріали</h2>
+<div class="grid">
+{% for product in products %}<article class="card"><h3><a href="{% url 'product_detail' product.slug %}">{{ product.title }}</a></h3><p>{{ product.price_uah }} {{ product.currency }}</p></article>{% empty %}<p>Немає товарів.</p>{% endfor %}
+</div>
+{% endblock %}

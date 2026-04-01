@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Оплата</h1>
+<div class="card">
+<p>Замовлення #{{ order.id }}</p>
+<p>До сплати: <strong>{{ order.total_amount }} грн</strong></p>
+<p>Реквізити (заглушка): UA12 3456 7890 1234 5678 9012 3456</p>
+</div>
+{% endblock %}

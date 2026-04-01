@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<article class="card post">
+<h1>{{ product.title }}</h1>
+<p>{{ product.description }}</p>
+<p><strong>{{ product.price_uah }} грн</strong></p>
+{% if user.is_authenticated %}<a class="btn" href="{% url 'add_to_cart' product.slug %}">Додати в кошик</a>{% endif %}
+</article>
+<section class="card">
+<h3>Відгуки</h3>
+{% if user.is_authenticated %}<form method="post" class="form">{% csrf_token %}{{ review_form.as_p }}<button>Зберегти</button></form>{% endif %}
+{% for review in reviews %}<p><b>{{ review.author.username }}</b> ({{ review.rating }}/5): {{ review.text }}</p>{% empty %}<p>Відгуків немає.</p>{% endfor %}
+</section>
+{% endblock %}

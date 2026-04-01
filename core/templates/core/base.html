@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SpeechHub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <header class="navbar">
+    <a class="brand" href="/">SpeechHub</a>
+    <nav>
+      <a href="{% url 'blog_list' %}">Блог</a>
+      <a href="{% url 'product_list' %}">Маркетплейс</a>
+      {% if user.is_authenticated %}
+      <a href="{% url 'product_create' %}">Додати товар</a>
+      <a href="{% url 'post_create' %}">Нова стаття</a>
+      <a href="{% url 'cart_detail' %}">Кошик</a>
+      <a href="{% url 'cabinet' %}">Кабінет</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-btn">Вийти</button></form>
+      {% else %}
+      <a href="{% url 'login' %}">Увійти</a>
+      <a href="{% url 'signup' %}">Реєстрація</a>
+      {% endif %}
+    </nav>
+    <button id="themeToggle" aria-label="switch theme">🌓</button>
+  </header>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <script src="{% static 'core/js/theme.js' %}"></script>
+</body>
+</html>

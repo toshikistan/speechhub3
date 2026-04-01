@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h1>Кошик</h1>
+<div class="card">
+{% for item in items %}<p>{{ item.product.title }} × {{ item.quantity }} = {{ item.product.price_uah }} грн</p>{% empty %}<p>Кошик порожній.</p>{% endfor %}
+<hr><p><b>Разом: {{ total }} грн</b></p>
+{% if items %}<a class="btn" href="{% url 'checkout' %}">Перейти до оплати</a>{% endif %}
+</div>
+{% endblock %}
